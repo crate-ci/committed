@@ -9,7 +9,7 @@ resolver = "3"
 repository = "https://github.com/crate-ci/committed"
 license = "MIT OR Apache-2.0"
 edition = "2024"
-rust-version = "1.89"  # MSRV
+rust-version = "1.96"  # MSRV
 include = [
   "/build.rs",
   "/src/**/*",

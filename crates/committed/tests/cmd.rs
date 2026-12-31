@@ -88,6 +88,33 @@ fn fixup_multiple() {
         .stderr_eq(str![]);
 }
 
+#[test]
+fn non_imperative_lowercase() {
+    run_committed("added a file", "subject_capitalized = false")
+        .code(1)
+        .stdout_eq(str![[r#"
+-: error Subject should be in the imperative mood but found `added`
+
+"#]])
+        .stderr_eq(str![]);
+}
+
+#[test]
+fn non_imperative_capitalized() {
+    run_committed("Added a file", "")
+        .code(0)
+        .stdout_eq(str![])
+        .stderr_eq(str![]);
+}
+
+#[test]
+fn imperative_capitalized() {
+    run_committed("Add a file", "")
+        .code(0)
+        .stdout_eq(str![])
+        .stderr_eq(str![]);
+}
+
 #[track_caller]
 fn run_committed(message: &str, config: &str) -> snapbox::cmd::OutputAssert {
     let root = snapbox::dir::DirRoot::mutable_temp().unwrap();

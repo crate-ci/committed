@@ -268,7 +268,7 @@ pub(crate) fn check_imperative_subject(
         .next()
         .ok_or_else(|| anyhow::anyhow!("Subject cannot be empty"))?;
     if !imperative::Mood::new()
-        .is_imperative(first_word)
+        .is_imperative(&first_word.to_lowercase())
         .unwrap_or(true)
     {
         report(report::Message::error(

@@ -102,8 +102,11 @@ fn non_imperative_lowercase() {
 #[test]
 fn non_imperative_capitalized() {
     run_committed("Added a file", "")
-        .code(0)
-        .stdout_eq(str![])
+        .code(1)
+        .stdout_eq(str![[r#"
+-: error Subject should be in the imperative mood but found `Added`
+
+"#]])
         .stderr_eq(str![]);
 }
 
